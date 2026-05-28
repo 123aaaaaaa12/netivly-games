@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netivly Games Studio</title>
+<link rel="icon" type="image/png" href="favicon_purple.png">
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@300;400;600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #ffe84d;
+  --orange: #ff6b35;
+  --pink: #ff3d9a;
+  --cyan: #00f0ff;
+  --purple: #b86eff;
+  --green: #39ff7e;
+  --bg: #0e0a1a;
+  --card: rgba(255,255,255,0.04);
+  --white: #ffffff;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cursor {
+  width: 14px; height: 14px;
+  background: var(--yellow);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: difference;
+}
+#cursor.big { width: 40px; height: 40px; }
+
+/* ── ANIMATED BG ── */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.18;
+  animation: blobMove 12s ease-in-out infinite alternate;
+}
+.blob1 { width: 600px; height: 600px; background: var(--purple); top: -200px; left: -200px; animation-duration: 14s; }
+.blob2 { width: 500px; height: 500px; background: var(--pink); top: 30%; right: -150px; animation-duration: 10s; animation-delay: -4s; }
+.blob3 { width: 400px; height: 400px; background: var(--cyan); bottom: -100px; left: 30%; animation-duration: 16s; animation-delay: -8s; }
+.blob4 { width: 300px; height: 300px; background: var(--orange); top: 60%; left: 10%; animation-duration: 11s; animation-delay: -2s; }
+
+@keyframes blobMove {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(60px, 40px) scale(1.15); }
+}
+
+/* Grid dots */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 48px;
+  background: rgba(14,10,26,0.7);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo img {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+}
+
+.nav-logo-text {
+  font-family: 'Boogaloo', cursive;
+  font-size: 22px;
+  color: var(--white);
+  letter-spacing: 1px;
+}
+
+.nav-logo-text span { color: var(--yellow); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--yellow); }
+
+.nav-cta {
+  background: var(--yellow);
+  color: #0e0a1a;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 0 0 rgba(255,232,77,0.4);
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(255,232,77,0.35);
+}
+
+/* ── HERO ── */
+#hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  overflow: hidden;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,232,77,0.1);
+  border: 1px solid rgba(255,232,77,0.25);
+  border-radius: 100px;
+  padding: 8px 18px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--yellow);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: blink 1.5s step-end infinite;
+}
+
+@keyframes blink {
+  0%,100%{opacity:1} 50%{opacity:0}
+}
+
+.hero-logo-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 28px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s 0.1s ease both;
+  filter: drop-shadow(0 0 30px rgba(184,110,255,0.5));
+  transition: transform 0.3s;
+}
+.hero-logo-img:hover { transform: rotate(-4deg) scale(1.06); }
+
+.hero-title {
+  font-family: 'Boogaloo', cursive;
+  font-size: clamp(58px, 10vw, 120px);
+  line-height: 1;
+  letter-spacing: -1px;
+  animation: fadeUp 0.8s 0.15s ease both;
+  position: relative;
+}
+
+.hero-title .t1 { color: var(--white); }
+.hero-title .t2 {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--yellow);
+}
+.hero-title .t3 { color: var(--purple); }
+
+.hero-sub {
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.5);
+  max-width: 520px;
+  margin: 20px auto 0;
+  line-height: 1.7;
+  animation: fadeUp 0.8s 0.25s ease both;
+}
+
+.hero-sub strong { color: var(--cyan); font-weight: 800; }
+
+/* Floating pixel shapes */
+.pixel {
+  position: absolute;
+  border-radius: 4px;
+  animation: floatPixel linear infinite;
+  pointer-events: none;
+}
+
+.p1 { width:16px; height:16px; background:var(--yellow); top:20%; left:8%; animation-duration:6s; opacity:0.6; }
+.p2 { width:10px; height:10px; background:var(--pink); top:35%; right:10%; animation-duration:8s; animation-delay:-3s; opacity:0.5; }
+.p3 { width:22px; height:22px; background:var(--cyan); bottom:30%; left:14%; animation-duration:7s; animation-delay:-1s; opacity:0.4; }
+.p4 { width:12px; height:12px; background:var(--green); top:60%; right:18%; animation-duration:9s; animation-delay:-5s; opacity:0.5; }
+.p5 { width:8px; height:8px; background:var(--orange); top:15%; right:25%; animation-duration:5s; animation-delay:-2s; opacity:0.6; }
+.p6 { width:18px; height:18px; background:var(--purple); bottom:20%; right:8%; animation-duration:11s; animation-delay:-6s; opacity:0.45; }
+
+@keyframes floatPixel {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.25);
+  text-transform: uppercase;
+  animation: fadeUp 1s 0.6s ease both;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, var(--yellow), transparent);
+  animation: scrollAnim 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollAnim {
+  0%,100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.3); }
+}
+
+/* ── SECTIONS SHARED ── */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+.section-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-label::before {
+  content: '//';
+  color: rgba(255,232,77,0.4);
+}
+
+/* ── GAME COMING SOON ── */
+#game {
+  padding: 120px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.game-card {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(184,110,255,0.12), rgba(255,61,154,0.08), rgba(0,240,255,0.08));
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 70px 48px;
+}
+
+.game-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(255,255,255,0.02) 39px,
+      rgba(255,255,255,0.02) 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 39px,
+      rgba(255,255,255,0.02) 39px,
+      rgba(255,255,255,0.02) 40px
+    );
+  pointer-events: none;
+}
+
+.game-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.game-rating {
+  background: rgba(255,232,77,0.12);
+  border: 1px solid rgba(255,232,77,0.2);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--yellow);
+}
+
+.game-platform {
+  background: rgba(0,240,255,0.1);
+  border: 1px solid rgba(0,240,255,0.2);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--cyan);
+}
+
+.game-title-big {
+  font-family: 'Boogaloo', cursive;
+  font-size: clamp(52px, 8vw, 96px);
+  line-height: 1;
+  margin-bottom: 16px;
+  color: transparent;
+  background: linear-gradient(135deg, var(--yellow), var(--orange), var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(255,107,53,0.4));
+}
+
+.game-desc {
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.45);
+  max-width: 480px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+
+.notify-form {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.notify-input {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  color: var(--white);
+  width: 280px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.notify-input::placeholder { color: rgba(255,255,255,0.25); }
+.notify-input:focus { border-color: var(--yellow); }
+
+.notify-btn {
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  color: #0e0a1a;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 10px;
+  cursor: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.notify-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(255,107,53,0.4);
+}
+
+/* countdown */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.cd-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cd-num {
+  font-family: 'Boogaloo', cursive;
+  font-size: 48px;
+  line-height: 1;
+  color: var(--white);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  width: 80px;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.cd-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+}
+
+.cd-sep {
+  font-family: 'Boogaloo', cursive;
+  font-size: 40px;
+  color: var(--yellow);
+  opacity: 0.5;
+  align-self: center;
+  margin-top: -16px;
+}
+
+/* ── ABOUT ── */
+#about {
+  padding: 120px 48px;
+}
+
+.about-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-family: 'Boogaloo', cursive;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+
+.about-text h2 em {
+  font-style: normal;
+  color: var(--cyan);
+}
+
+.about-text p {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.about-text p strong { color: var(--white); font-weight: 800; }
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 24px 20px;
+  transition: transform 0.3s, border-color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.stat-card:nth-child(1)::before { background: var(--yellow); }
+.stat-card:nth-child(2)::before { background: var(--pink); }
+.stat-card:nth-child(3)::before { background: var(--cyan); }
+.stat-card:nth-child(4)::before { background: var(--green); }
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.14);
+}
+
+.stat-emoji { font-size: 28px; margin-bottom: 10px; display: block; }
+
+.stat-num {
+  font-family: 'Boogaloo', cursive;
+  font-size: 38px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-card:nth-child(1) .stat-num { color: var(--yellow); }
+.stat-card:nth-child(2) .stat-num { color: var(--pink); }
+.stat-card:nth-child(3) .stat-num { color: var(--cyan); }
+.stat-card:nth-child(4) .stat-num { color: var(--green); }
+
+.stat-desc {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ── FEATURES ── */
+#features {
+  padding: 100px 48px;
+  text-align: center;
+}
+
+#features h2 {
+  font-family: 'Boogaloo', cursive;
+  font-size: clamp(36px, 5vw, 64px);
+  margin-bottom: 60px;
+}
+
+#features h2 span { color: var(--orange); }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.feat-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+  padding: 36px 28px;
+  text-align: left;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.feat-card:hover {
+  transform: translateY(-6px);
+}
+
+.feat-card:nth-child(1):hover { box-shadow: 0 16px 40px rgba(255,232,77,0.1); }
+.feat-card:nth-child(2):hover { box-shadow: 0 16px 40px rgba(255,61,154,0.1); }
+.feat-card:nth-child(3):hover { box-shadow: 0 16px 40px rgba(0,240,255,0.1); }
+.feat-card:nth-child(4):hover { box-shadow: 0 16px 40px rgba(57,255,126,0.1); }
+.feat-card:nth-child(5):hover { box-shadow: 0 16px 40px rgba(184,110,255,0.1); }
+.feat-card:nth-child(6):hover { box-shadow: 0 16px 40px rgba(255,107,53,0.1); }
+
+.feat-icon {
+  font-size: 36px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.feat-title {
+  font-family: 'Boogaloo', cursive;
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: var(--white);
+}
+
+.feat-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.7;
+}
+
+/* corner accent */
+.feat-card::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; right: -20px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  opacity: 0.08;
+  transition: opacity 0.3s;
+}
+.feat-card:hover::after { opacity: 0.15; }
+.feat-card:nth-child(1)::after { background: var(--yellow); }
+.feat-card:nth-child(2)::after { background: var(--pink); }
+.feat-card:nth-child(3)::after { background: var(--cyan); }
+.feat-card:nth-child(4)::after { background: var(--green); }
+.feat-card:nth-child(5)::after { background: var(--purple); }
+.feat-card:nth-child(6)::after { background: var(--orange); }
+
+/* ── CONTACT ── */
+#contact {
+  padding: 120px 48px;
+  text-align: center;
+}
+
+#contact h2 {
+  font-family: 'Boogaloo', cursive;
+  font-size: clamp(36px, 5vw, 64px);
+  margin-bottom: 16px;
+}
+
+#contact h2 span { color: var(--pink); }
+
+#contact p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 300;
+  max-width: 420px;
+  margin: 0 auto 50px;
+  line-height: 1.7;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 60px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  color: var(--white);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.social-btn:hover { transform: translateY(-3px); }
+
+.social-btn.x:hover { border-color: rgba(255,255,255,0.4); box-shadow: 0 8px 24px rgba(255,255,255,0.08); }
+.social-btn.discord:hover { border-color: rgba(88,101,242,0.6); box-shadow: 0 8px 24px rgba(88,101,242,0.2); }
+.social-btn.fb:hover { border-color: rgba(24,119,242,0.6); box-shadow: 0 8px 24px rgba(24,119,242,0.2); }
+.social-btn.mail:hover { border-color: rgba(255,232,77,0.5); box-shadow: 0 8px 24px rgba(255,232,77,0.15); color: var(--yellow); }
+
+.social-icon { font-size: 18px; }
+
+.contact-email-block {
+  display: inline-block;
+  padding: 18px 40px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 16px;
+  color: var(--yellow);
+  letter-spacing: 1px;
+}
+
+/* ── FOOTER ── */
+footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 32px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-left img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  opacity: 0.7;
+}
+
+.footer-left span {
+  font-family: 'Boogaloo', cursive;
+  font-size: 16px;
+  color: rgba(255,255,255,0.4);
+}
+
+.footer-right {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.2);
+  text-transform: uppercase;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── DIVIDER ── */
+.wave-divider {
+  position: relative;
+  z-index: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--purple), var(--pink), var(--cyan), transparent);
+  opacity: 0.3;
+  margin: 0 48px;
+  border-radius: 2px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+
+  #hero { padding: 100px 20px 70px; }
+
+  .about-inner { grid-template-columns: 1fr; gap: 48px; }
+  .about-stats { grid-template-columns: 1fr 1fr; }
+
+  .features-grid { grid-template-columns: 1fr 1fr; }
+
+  #game, #about, #features, #contact { padding: 80px 24px; }
+
+  .game-card { padding: 48px 24px; }
+  .countdown { gap: 12px; }
+  .cd-num { width: 62px; font-size: 36px; }
+
+  footer { padding: 24px; flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 600px) {
+  .hero-title { font-size: 48px; }
+  .hero-logo-img { width: 80px; height: 80px; }
+  .hero-sub { font-size: 15px; }
+
+  .features-grid { grid-template-columns: 1fr; }
+
+  .game-title-big { font-size: 48px; }
+  .countdown { gap: 8px; }
+  .cd-num { width: 54px; font-size: 30px; }
+  .cd-sep { font-size: 28px; }
+
+  .notify-form { flex-direction: column; align-items: center; }
+  .notify-input { width: 100%; max-width: 320px; }
+  .notify-btn { width: 100%; max-width: 320px; }
+
+  .socials { flex-direction: column; align-items: center; }
+  .wave-divider { margin: 0 24px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- Animated background -->
+<div class="bg-layer">
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+  <div class="bg-blob blob4"></div>
+</div>
+<div class="bg-grid"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <img src="https://raw.githubusercontent.com/123aaaaaaa12/netivly-photos/main/favicon_purple.png"
+         onerror="this.style.display='none';this.nextSibling.style.display='flex'"
+         alt="Netivly Games">
+    <!-- fallback inline purple N icon -->
+    <svg style="display:none;width:38px;height:38px;border-radius:10px;" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <rect width="512" height="512" rx="96" fill="#0d0516"/>
+      <rect x="90" y="100" width="105" height="312" rx="10" fill="#b86eff"/>
+      <rect x="317" y="100" width="105" height="312" rx="10" fill="#b86eff"/>
+      <polygon points="90,100 195,100 422,370 422,412 317,412 90,142" fill="#b86eff"/>
+    </svg>
+    <span class="nav-logo-text">Netivly <span>Games</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#game">Gra</a></li>
+    <li><a href="#about">O nas</a></li>
+    <li><a href="#features">Co robimy</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <a href="#game" class="nav-cta">Obserwuj 🎮</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="pixel p1"></div>
+  <div class="pixel p2"></div>
+  <div class="pixel p3"></div>
+  <div class="pixel p4"></div>
+  <div class="pixel p5"></div>
+  <div class="pixel p6"></div>
+
+  <div class="hero-badge">🟢 Studio aktywne · pierwsze gry w drodze</div>
+
+  <!-- Purple N icon inline SVG as hero icon -->
+  <svg class="hero-logo-img" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+    <rect width="512" height="512" rx="96" fill="#0d0516"/>
+    <rect x="90" y="100" width="105" height="312" rx="10" fill="#b86eff"/>
+    <rect x="317" y="100" width="105" height="312" rx="10" fill="#b86eff"/>
+    <polygon points="90,100 195,100 422,370 422,412 317,412 90,142" fill="#b86eff"/>
+  </svg>
+
+  <h1 class="hero-title">
+    <span class="t1">NETIVLY </span><span class="t2">GAMES</span><br>
+    <span class="t3">STUDIO</span>
+  </h1>
+  <p class="hero-sub">
+    Tworzymy gry, które <strong>wciągają</strong>.<br>
+    Małe studio — wielkie pomysły.
+  </p>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<div class="wave-divider"></div>
+
+<!-- GAME COMING SOON -->
+<section id="game">
+  <div class="section-label" style="justify-content:center;margin-bottom:40px;">Nasza pierwsza gra</div>
+  <div class="game-card reveal">
+    <div class="game-card-top">
+      <span class="game-rating">⭐ TBA</span>
+      <span class="game-platform">🖥 PC / Mobile</span>
+    </div>
+    <div class="game-title-big">COMING SOON</div>
+    <p class="game-desc">
+      Coś niesamowitego jest w produkcji. Zostaw swój e-mail — będziesz pierwszym, który się dowie.
+    </p>
+    <form action="https://assets.mailerlite.com/jsonp/2155567/forms/180861978501186758/subscribe" data-code="" method="POST" target="_blank" class="ml-block-form notify-form" id="games-nl-form">
+      <input class="notify-input" type="email" name="fields[email]" placeholder="twoj@email.com" required />
+      <input type="hidden" name="ml-submit" value="1">
+      <input type="hidden" name="anticsrf" value="true">
+      <button type="submit" class="notify-btn">🔔 Powiadom mnie</button>
+    </form>
+    <div id="games-nl-success" style="display:none;margin-top:20px;">
+      <p style="color:var(--green);font-family:'Share Tech Mono',monospace;font-size:13px;letter-spacing:1px;">✅ Zapisano! Sprawdź swoją skrzynkę.</p>
+    </div>
+    <div class="countdown">
+      <div class="cd-block">
+        <div class="cd-num" id="cd-days">000</div>
+        <div class="cd-label">Dni</div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block">
+        <div class="cd-num" id="cd-hours">00</div>
+        <div class="cd-label">Godzin</div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block">
+        <div class="cd-num" id="cd-mins">00</div>
+        <div class="cd-label">Minut</div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block">
+        <div class="cd-num" id="cd-secs">00</div>
+        <div class="cd-label">Sekund</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="about-inner">
+      <div class="about-text reveal">
+        <div class="section-label">Kim jesteśmy</div>
+        <h2>Małe studio,<br><em>wielka pasja</em></h2>
+        <p>
+          <strong>Netivly Games Studio</strong> to część ekosystemu Netivly — zrodzona z miłości do gier i chęci tworzenia czegoś własnego, od podstaw.
+        </p>
+        <p>
+          Nie jesteśmy korporacją. Jesteśmy twórcami, którzy grają, projektują i budują światy z pasji — nie dla zysku.
+        </p>
+        <p>
+          Nasze gry mają mieć <strong>duszę</strong>. Każdy piksel, każdy dźwięk, każda mechanika — z przemyśleniem i sercem.
+        </p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card">
+          <span class="stat-emoji">🎮</span>
+          <div class="stat-num">01</div>
+          <div class="stat-desc">Gra w produkcji</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-emoji">🔥</span>
+          <div class="stat-num">∞</div>
+          <div class="stat-desc">Poziom pasji</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-emoji">☕</span>
+          <div class="stat-num">247</div>
+          <div class="stat-desc">Kaw wypitych</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-emoji">🚀</span>
+          <div class="stat-num">2026</div>
+          <div class="stat-desc">Rok startu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-divider"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label" style="justify-content:center;margin-bottom:16px;">Co nas wyróżnia</div>
+  <h2 reveal>Tworzymy gry <span>inaczej</span></h2>
+  <div class="features-grid">
+    <div class="feat-card reveal">
+      <span class="feat-icon">🎨</span>
+      <div class="feat-title">Oryginalny styl</div>
+      <p class="feat-desc">Własna identyfikacja wizualna — żadnych generycznych assetów. Każda gra to odrębny świat.</p>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">🕹️</span>
+      <div class="feat-title">Grywalna mechanika</div>
+      <p class="feat-desc">Gameplay na pierwszym miejscu. Prosty w nauce, głęboki w mastery.</p>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">🌍</span>
+      <div class="feat-title">Polska produkcja</div>
+      <p class="feat-desc">Tworzymy w Polsce, dla graczy z całego świata. Z polskim charakterem.</p>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">🤝</span>
+      <div class="feat-title">Community first</div>
+      <p class="feat-desc">Gracze mają głos. Feedback społeczności realnie wpływa na kierunek gry.</p>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">🔄</span>
+      <div class="feat-title">Ciągły rozwój</div>
+      <p class="feat-desc">Aktualizacje, nowy content, reagowanie na potrzeby — gra żyje po premierze.</p>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">💜</span>
+      <div class="feat-title">Robione z sercem</div>
+      <p class="feat-desc">Nie crunch, nie grind — tworzymy w swoim tempie, żeby produkt był dopracowany.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wave-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center;margin-bottom:16px;">Bądź z nami</div>
+  <h2 class="reveal">Dołącz do <span>społeczności</span></h2>
+  <p class="reveal">Śledź nas w social mediach i bądź na bieżąco z każdą aktualizacją ze studia.</p>
+  <div class="socials reveal">
+    <a href="#" class="social-btn x">
+      <span class="social-icon">𝕏</span> Twitter / X
+    </a>
+    <a href="#" class="social-btn discord">
+      <span class="social-icon">💬</span> Discord
+    </a>
+    <a href="#" class="social-btn fb">
+      <span class="social-icon">📘</span> Facebook
+    </a>
+    <a href="mailto:kontakt@netivly.pl" class="social-btn mail">
+      <span class="social-icon">✉️</span> E-mail
+    </a>
+  </div>
+  <div class="contact-email-block reveal">kontakt@netivly.pl</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <svg width="28" height="28" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="border-radius:7px;opacity:0.7;">
+      <rect width="512" height="512" rx="96" fill="#0d0516"/>
+      <rect x="90" y="100" width="105" height="312" rx="10" fill="#b86eff"/>
+      <rect x="317" y="100" width="105" height="312" rx="10" fill="#b86eff"/>
+      <polygon points="90,100 195,100 422,370 422,412 317,412 90,142" fill="#b86eff"/>
+    </svg>
+    <span>Netivly Games Studio © 2026</span>
+  </div>
+  <div class="footer-right">część ekosystemu netivly.pl</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, input').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Countdown — target: 2027-01-01
+  const target = new Date('2027-01-01T00:00:00');
+  function updateCountdown() {
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) {
+      ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => document.getElementById(id).textContent = '00');
+      return;
+    }
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent = String(days).padStart(3,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // MailerLite — po zapisie pokaż komunikat sukcesu
+  const nlForm = document.getElementById('games-nl-form');
+  const nlSuccess = document.getElementById('games-nl-success');
+  if (nlForm) {
+    nlForm.addEventListener('submit', () => {
+      setTimeout(() => {
+        nlForm.style.display = 'none';
+        nlSuccess.style.display = 'block';
+      }, 1200);
+    });
+  }
+</script>
+
+<!-- MailerLite Universal -->
+<script>
+  (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+  .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+  n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+  (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+  ml('account', '2155567');
+</script>
+<!-- End MailerLite Universal -->
+</body>
+</html>
