@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "netivly-games",
+  "compatibility_date": "2026-05-28",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "netivly_games"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
